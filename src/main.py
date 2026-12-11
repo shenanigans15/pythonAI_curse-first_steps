@@ -16,6 +16,9 @@ def main():
     run_chat_with_tools("Que clima hace en Madrid?")
     run_chat_with_tools("Que clima hace en Mexico City?")
     run_chat_with_tools("Que clima hace en London?")
+    run_chat_with_tools("Que clima hace en Buenos Aires?")
+    run_chat_with_tools("Que clima hace en Lima?")
+    run_chat_with_tools("Que clima hace en Tampico?")
 
     console.print("\n[bold green]Ejecución completada\n")
 

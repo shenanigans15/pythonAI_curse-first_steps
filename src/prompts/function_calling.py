@@ -1,5 +1,6 @@
 import json
 from src.helpers.ai_client import call_ai_tools
+from src.services.weather_service import WeatherService
 
 TOOLS = [
     {
@@ -30,25 +31,29 @@ TOOLS = [
 def get_weather(city: str, unit: str = "celsius") -> dict:
     """Obtener clima"""
 
-    simulated_data = {
-        "madrid": {"temperature": 18, "wind_speed": 10.2},
-        "mexico city": {"temperature": 22, "wind_speed": 1.0},
-        "london": {"temperature": 12, "wind_speed": 2.0},
-    }
+    # simulated_data = {
+    #     "madrid": {"temperature": 18, "wind_speed": 10.2},
+    #     "mexico city": {"temperature": 22, "wind_speed": 1.0},
+    #     "london": {"temperature": 12, "wind_speed": 2.0},
+    # }
 
-    city_lower = city.lower()
-    weather_data = simulated_data.get(
-        city_lower, {"temperature": 20, "wind_speed": 1.0}
-    )
+    # city_lower = city.lower()
+    # weather_data = simulated_data.get(
+    #     city_lower, {"temperature": 20, "wind_speed": 1.0}
+    # )
+    weather_service = WeatherService()
 
-    temp = weather_data["temperature"]
+    weather = weather_service.get_current_weather_by_city(city)
+    print(weather["temperature"])
+
+    temp = weather["temperature"]
     if unit == "fahrenheit":
         temp = (temp * 9 / 5) + 32
 
     return {
         "city": city,
         "temperature": f"{temp}°{'C' if unit == 'celsius' else 'F'}",
-        "wind_speed": f"{weather_data.get('wind_speed', 0)} km/h",
+        "wind_speed": f"{weather.get('windspeed', 0)} km/h",
     }
 
 
